@@ -28,9 +28,12 @@ python3 main.py
 ```
 
 Standard library only. The program validates that the line is a single
-non-empty line of at most 200 characters, creates `/output` if needed, writes
-the line as UTF-8 with no trailing newline, then reads the file back and
-asserts it is byte-identical to the line.
+non-empty line of at most 200 characters with no leading/trailing whitespace
+and no control, format, or line-separator characters (tabs, zero-width
+characters, BOM, and the like), checks the UTF-8 byte budget and an
+encode/decode round-trip, creates `/output` if needed, writes the line as
+UTF-8 with no trailing newline, then reads the file back and verifies it is
+byte-identical to the line (exiting non-zero with a clear error otherwise).
 
 ## Verification
 
@@ -38,4 +41,4 @@ asserts it is byte-identical to the line.
   Python check (`len(line)` and `len(line.encode("utf-8"))`).
 - Exactly one line, no trailing newline, well under the 200-character limit.
 - Running `python3 main.py` writes `/output/entry.txt` containing exactly the
-  quoted line above, verified by the program's own read-back assertion.
+  quoted line above, verified by the program's own read-back check.
